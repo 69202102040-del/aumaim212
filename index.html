@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="แฟ้มสะสมผลงานออนไลน์ (Portfolio) ของ นางสาวหทัยชนก บงค์บุตร (อุ้มอิ่ม) - นักศึกษาเวชกิจฉุกเฉิน และผู้มุ่งมั่นสู่เส้นทางวิชาชีพพยาบาล">
+    <title>Hataichanok Bongboot — Portfolio</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Plus Jakarta Sans & Noto Sans Thai -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', '"Noto Sans Thai"', 'sans-serif'],
+                    },
+                    colors: {
+                        canvas: '#FAFAFA',
+                        surface: '#FFFFFF',
+                        ink: '#18181B',
+                        muted: '#52525B',
+                        accent: {
+                            DEFAULT: '#0D9488',
+                            light: '#F0FDFA',
+                            border: '#CCFBF1',
+                            dark: '#0F766E'
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 20px -2px rgba(24, 24, 27, 0.04)',
+                        'card': '0 1px 3px 0 rgba(24, 24, 27, 0.03), 0 1px 2px -1px rgba(24, 24, 27, 0.03)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Subtle Scrollbar & Selection */
+        ::selection {
+            background-color: #CCFBF1;
+            color: #0F766E;
+        }
+        body {
+            background-color: #FAFAFA;
+            color: #18181B;
+            overflow-x: hidden;
+        }
+        .glass-nav {
+            background: rgba(250, 250, 250, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-accent-border selection:text-accent-dark">
+
+    <!-- ==========================================
+         NAVIGATION BAR
+    =========================================== -->
+    <header class="fixed top-0 inset-x-0 z-40 glass-nav border-b border-zinc-200/80">
+        <div class="max-w-5xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+            <!-- Minimal Monogram Logo -->
+            <a href="#" class="flex items-center gap-2.5 group">
+                <span class="w-8 h-8 rounded-xl bg-zinc-900 text-white flex items-center justify-center text-sm font-semibold tracking-tight group-hover:bg-accent transition-colors">
+                    HB
+                </span>
+                <span class="font-semibold text-sm tracking-tight text-zinc-900">Hataichanok</span>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-zinc-600">
+                <a href="#about" class="hover:text-zinc-950 transition-colors">เกี่ยวกับฉัน</a>
+                <a href="#journey" class="hover:text-zinc-950 transition-colors">แรงบันดาลใจ</a>
+                <a href="#education" class="hover:text-zinc-950 transition-colors">การศึกษา</a>
+                <a href="#activities" class="hover:text-zinc-950 transition-colors">กิจกรรม</a>
+                <a href="#certificates" class="hover:text-zinc-950 transition-colors">เกียรติบัตร</a>
+                <a href="#contact" class="px-4 py-2 rounded-full bg-zinc-900 text-white text-xs font-medium hover:bg-accent transition-colors">
+                    ติดต่อฉัน
+                </a>
+            </nav>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" type="button" aria-label="เปิดเมนู" class="md:hidden p-2.5 rounded-xl text-zinc-700 hover:bg-zinc-200/60 transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-zinc-200 bg-white px-5 py-4 space-y-2 shadow-soft">
+            <a href="#about" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-medium text-zinc-700 hover:bg-zinc-100">เกี่ยวกับฉัน</a>
+            <a href="#journey" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-medium text-zinc-700 hover:bg-zinc-100">แรงบันดาลใจ</a>
+            <a href="#education" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-medium text-zinc-700 hover:bg-zinc-100">ประวัติการศึกษา</a>
+            <a href="#activities" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-medium text-zinc-700 hover:bg-zinc-100">ประสบการณ์ & กิจกรรม</a>
+            <a href="#certificates" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-medium text-zinc-700 hover:bg-zinc-100">เกียรติบัตร</a>
+            <a href="#contact" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-medium text-accent bg-accent-light">ช่องทางการติดต่อ</a>
+        </div>
+    </header>
+
+    <main class="pt-24 pb-20">
+
+        <!-- ==========================================
+             HERO SECTION
+        =========================================== -->
+        <section class="max-w-5xl mx-auto px-5 sm:px-8 pt-8 pb-16 sm:pt-14 sm:pb-24">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                
+                <!-- Left Column: Intro & Value Proposition -->
+                <div class="lg:col-span-7 space-y-6">
+                    <!-- Status Pill -->
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-accent-light border border-accent-border text-accent-dark text-xs font-medium">
+                        <span class="w-2 h-2 rounded-full bg-accent animate-pulse"></span>
+                        <span>Emergency Medical Technician Student • Aspiring Nurse</span>
+                    </div>
+
+                    <!-- Name & Headline -->
+                    <div class="space-y-2">
+                        <p class="text-sm sm:text-base font-medium text-zinc-500 tracking-wide uppercase">
+                            Portfolio — แฟ้มสะสมผลงาน
+                        </p>
+                        <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-zinc-900 leading-[1.2]">
+                            หทัยชนก บงค์บุตร
+                        </h1>
+                        <p class="text-lg sm:text-xl font-medium text-zinc-500">
+                            Hataichanok Bongboot (อุ้มอิ่ม)
+                        </p>
+                    </div>
+
+                    <!-- Personal Motto Quote -->
+                    <blockquote class="pl-4 border-l-2 border-accent text-zinc-700 italic text-base sm:text-lg font-medium">
+                        “ทุกแผลเป็นคือลายเซ็นของประสบการณ์”
+                    </blockquote>
+
+                    <!-- Short Bio -->
+                    <p class="text-sm sm:text-base text-zinc-600 leading-relaxed max-w-xl">
+                        นักศึกษาหลักสูตรเวชกิจฉุกเฉิน วิทยาลัยการสาธารณสุขสิรินธร จังหวัดขอนแก่น ผู้สั่งสมประสบการณ์ด้านการช่วยเหลือผู้ป่วยในภาวะฉุกเฉินและการปฏิบัติงานในโรงพยาบาล พร้อมความมุ่งมั่นอันแน่วแน่ที่จะก้าวสู่การเป็นพยาบาลวิชาชีพ ณ <span class="text-zinc-900 font-medium">คณะพยาบาลศาสตร์ มหาวิทยาลัยราชภัฏอุดรธานี</span>
+                    </p>
+
+                    <!-- Action Buttons -->
+                    <div class="pt-2 flex flex-wrap items-center gap-3">
+                        <a href="#journey" class="px-5 py-3 rounded-2xl bg-zinc-900 text-white text-sm font-medium hover:bg-accent transition-all shadow-sm">
+                            อ่านแรงบันดาลใจของฉัน
+                        </a>
+                        <a href="#certificates" class="px-5 py-3 rounded-2xl bg-white text-zinc-800 border border-zinc-200 text-sm font-medium hover:border-zinc-300 hover:bg-zinc-50 transition-all">
+                            ดูเกียรติบัตร (5)
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Column: Minimalist Profile Summary Card -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white rounded-3xl border border-zinc-200/80 p-6 sm:p-8 shadow-soft space-y-6">
+                        <!-- Minimal Avatar Emblem + Header -->
+                        <div class="flex items-center gap-4">
+                            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-teal-50 to-zinc-100 border border-teal-100 flex items-center justify-center shrink-0">
+                                <!-- Clean Medical Heart/Cross SVG -->
+                                <svg class="w-8 h-8 text-accent" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 7.5v4.5m2.25-2.25h-4.5" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h2 class="text-base font-semibold text-zinc-900">ข้อมูลสรุปผู้จัดทำ</h2>
+                                <p class="text-xs text-zinc-500 mt-0.5">อ.บ้านม่วง จ.สกลนคร</p>
+                            </div>
+                        </div>
+
+                        <hr class="border-zinc-100">
+
+                        <!-- Key Metrics / Facts List -->
+                        <dl class="space-y-3.5 text-sm">
+                            <div class="flex justify-between gap-4">
+                                <dt class="text-zinc-500">วันเกิด</dt>
+                                <dd class="font-medium text-zinc-900 text-right">2 ธันวาคม 2549 (หมู่เลือด O)</dd>
+                            </div>
+                            <div class="flex justify-between gap-4">
+                                <dt class="text-zinc-500">พื้นฐานมัธยมปลาย</dt>
+                                <dd class="font-medium text-zinc-900 text-right">วิทย์-คณิต รร.บ้านม่วงพิทยาคม</dd>
+                            </div>
+                            <div class="flex justify-between gap-4">
+                                <dt class="text-zinc-500">ปัจจุบัน (พ.ศ. 2569)</dt>
+                                <dd class="font-medium text-accent-dark text-right">เวชกิจฉุกเฉิน วสส.ขอนแก่น</dd>
+                            </div>
+                            <div class="flex justify-between gap-4">
+                                <dt class="text-zinc-500">เป้าหมายศึกษาต่อ</dt>
+                                <dd class="font-medium text-zinc-900 text-right">คณะพยาบาลศาสตร์ มรภ.อุดรธานี</dd>
+                            </div>
+                        </dl>
+
+                        <!-- Quick Contact Copy Strip -->
+                        <div class="pt-2">
+                            <button onclick="copyContact('091-063-6709', 'เบอร์โทร / LINE ID')" type="button" class="w-full py-2.5 px-4 rounded-2xl bg-zinc-50 hover:bg-zinc-100 border border-zinc-200/80 flex items-center justify-between text-xs font-medium text-zinc-700 transition-colors">
+                                <span>โทร / LINE: <strong class="text-zinc-900">091-063-6709</strong></span>
+                                <span class="text-accent flex items-center gap-1">
+                                    คัดลอก
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                                    </svg>
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==========================================
+             ABOUT & SKILLS (BENTO GRID)
+        =========================================== -->
+        <section id="about" class="max-w-5xl mx-auto px-5 sm:px-8 py-14 border-t border-zinc-200/70">
+            <div class="mb-8">
+                <span class="text-xs font-semibold uppercase tracking-wider text-accent">01 — Profile & Skills</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-zinc-900 mt-1">ตัวตนและความถนัด</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <!-- Card 1: Academic Strengths -->
+                <div class="bg-white rounded-3xl border border-zinc-200/80 p-6 shadow-card space-y-4">
+                    <div class="w-10 h-10 rounded-2xl bg-teal-50 text-accent flex items-center justify-center">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0112 15a9.065 9.065 0 00-6.23-.693L5 14.5m14.8.8l1.402 1.402c1.232 1.232.65 3.318-1.067 3.611A48.309 48.309 0 0112 21c-2.773 0-5.491-.235-8.135-.687-1.718-.293-2.3-2.379-1.067-3.61L5 14.5" />
+                        </svg>
+                    </div>
+                    <h3 class="text-base font-semibold text-zinc-900">วิชาที่ชอบและพื้นฐานวิทย์</h3>
+                    <p class="text-sm text-zinc-600 leading-relaxed">
+                        มีความสนใจลึกซึ้งในวิชา <strong class="text-zinc-800">ชีววิทยา (Biology)</strong> และ <strong class="text-zinc-800">คณิตศาสตร์ (Mathematics)</strong> ซึ่งเป็นรากฐานสำคัญในการทำความเข้าใจระบบร่างกายมนุษย์และการคำนวณทางการแพทย์
+                    </p>
+                    <div class="flex flex-wrap gap-2 pt-1">
+                        <span class="px-3 py-1 rounded-full bg-zinc-100 text-zinc-700 text-xs font-medium">ชีววิทยา</span>
+                        <span class="px-3 py-1 rounded-full bg-zinc-100 text-zinc-700 text-xs font-medium">คณิตศาสตร์</span>
+                        <span class="px-3 py-1 rounded-full bg-zinc-100 text-zinc-700 text-xs font-medium">วิทย์-คณิต</span>
+                    </div>
+                </div>
+
+                <!-- Card 2: Healthcare & Emergency Skills -->
+                <div class="bg-white rounded-3xl border border-zinc-200/80 p-6 shadow-card space-y-4">
+                    <div class="w-10 h-10 rounded-2xl bg-teal-50 text-accent flex items-center justify-center">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75" />
+                        </svg>
+                    </div>
+                    <h3 class="text-base font-semibold text-zinc-900">ทักษะด้านการดูแลสุขภาพ</h3>
+                    <p class="text-sm text-zinc-600 leading-relaxed">
+                        ผ่านการฝึกประสบการณ์ในโรงพยาบาลและการเรียนสาขาเวชกิจฉุกเฉิน ทำให้มีทักษะการประเมินผู้ป่วยเบื้องต้น การช่วยฟื้นคืนชีพ (CPR) และการใช้งานเครื่อง AED
+                    </p>
+                    <div class="flex flex-wrap gap-2 pt-1">
+                        <span class="px-3 py-1 rounded-full bg-accent-light text-accent-dark text-xs font-medium">เวชกิจฉุกเฉิน (AEMT)</span>
+                        <span class="px-3 py-1 rounded-full bg-accent-light text-accent-dark text-xs font-medium">CPR & AED</span>
+                    </div>
+                </div>
+
+                <!-- Card 3: Talents & Hobbies -->
+                <div class="bg-white rounded-3xl border border-zinc-200/80 p-6 shadow-card space-y-4">
+                    <div class="w-10 h-10 rounded-2xl bg-teal-50 text-accent flex items-center justify-center">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-base font-semibold text-zinc-900">ความสามารถพิเศษ & งานอดิเรก</h3>
+                    <p class="text-sm text-zinc-600 leading-relaxed">
+                        ผสมผสานความคิดสร้างสรรค์และการดูแลสุขภาพผ่านการ <strong class="text-zinc-800">ตัดต่อคลิปวิดีโอ</strong> และ <strong class="text-zinc-800">ร้องเพลง</strong> รวมถึงใช้เวลาว่างในการเล่นกีฬา ฟังเพลง และถ่ายภาพ
+                    </p>
+                    <div class="flex flex-wrap gap-2 pt-1">
+                        <span class="px-3 py-1 rounded-full bg-zinc-100 text-zinc-700 text-xs font-medium">ตัดต่อวิดีโอ</span>
+                        <span class="px-3 py-1 rounded-full bg-zinc-100 text-zinc-700 text-xs font-medium">ร้องเพลง</span>
+                        <span class="px-3 py-1 rounded-full bg-zinc-100 text-zinc-700 text-xs font-medium">ถ่ายรูป & กีฬา</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             STATEMENT OF PURPOSE (แรงบันดาลใจ)
+        =========================================== -->
+        <section id="journey" class="max-w-5xl mx-auto px-5 sm:px-8 py-14 border-t border-zinc-200/70">
+            <div class="bg-white rounded-3xl border border-zinc-200/80 p-7 sm:p-11 shadow-soft">
+                <div class="max-w-3xl space-y-6">
+                    <div>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-accent">02 — Statement of Purpose</span>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-zinc-900 mt-1">
+                            ทำไมถึงอยากเรียนคณะพยาบาลศาสตร์ มหาวิทยาลัยราชภัฏอุดรธานี?
+                        </h2>
+                    </div>
+
+                    <div class="space-y-4 text-sm sm:text-base text-zinc-600 leading-relaxed">
+                        <p>
+                            ดิฉันมีความตั้งใจและใฝ่ฝันที่จะเข้าศึกษาต่อใน <strong class="text-zinc-900 font-semibold">คณะพยาบาลศาสตร์ มหาวิทยาลัยราชภัฏอุดรธานี</strong> มาโดยตลอด เนื่องจากเป็นสถาบันที่ดิฉันมีความผูกพัน ตั้งอยู่ใกล้บ้าน ทำให้สามารถใช้ชีวิตระหว่างการศึกษาได้อย่างเหมาะสมและทุ่มเทให้กับการเรียนรู้ได้อย่างเต็มที่
+                        </p>
+                        <p>
+                            หลังจากสำเร็จการศึกษาระดับชั้นมัธยมศึกษาปีที่ 6 ในปี พ.ศ. 2568 ดิฉันได้เข้าศึกษาต่อในสาขาวิทยาศาสตร์สิ่งแวดล้อม คณะวิทยาศาสตร์ มหาวิทยาลัยราชภัฏอุดรธานี แม้ในครั้งนั้นจะยังไม่ประสบความสำเร็จในการเข้าศึกษาต่อในคณะพยาบาลศาสตร์ตามที่ตั้งใจไว้ แต่ดิฉันไม่เคยละทิ้งความฝัน
+                        </p>
+                        <p>
+                            ต่อมาในปี พ.ศ. 2569 ดิฉันได้ตัดสินใจก้าวเข้าสู่สายงานสุขภาพโดยตรง ด้วยการศึกษาใน <strong class="text-zinc-900 font-semibold">หลักสูตรเวชกิจฉุกเฉิน ณ วิทยาลัยการสาธารณสุขสิรินธร จังหวัดขอนแก่น</strong> ประสบการณ์จากการเรียนในสาขานี้ทำให้ดิฉันได้เรียนรู้ทักษะการดูแลผู้ป่วย การช่วยเหลือชีวิตผู้ที่อยู่ในภาวะวิกฤตฉุกเฉิน และได้สัมผัสถึงคุณค่าของบุคลากรทางการแพทย์อย่างแท้จริง ยิ่งตอกย้ำความมั่นใจว่าวิชาชีพพยาบาลคือเส้นทางที่ดิฉันปรารถนาจะอุทิศตนให้
+                        </p>
+                        <p class="text-zinc-800 font-medium pt-1">
+                            “แม้เส้นทางการศึกษาจะไม่ได้เป็นไปตามที่คาดหวังตั้งแต่ก้าวแรก แต่ทุกประสบการณ์ได้หล่อหลอมให้ดิฉันพร้อมยิ่งขึ้น หากได้รับโอกาสเข้าศึกษาในสถาบันแห่งนี้ ดิฉันจะตั้งใจศึกษาเล่าเรียนอย่างสุดความสามารถ เพื่อเติบโตเป็นพยาบาลที่มีความรู้ ความรับผิดชอบ และมีหัวใจของการให้บริการเพื่อดูแลผู้ป่วยและสังคมต่อไป”
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             EDUCATION TIMELINE
+        =========================================== -->
+        <section id="education" class="max-w-5xl mx-auto px-5 sm:px-8 py-14 border-t border-zinc-200/70">
+            <div class="mb-10">
+                <span class="text-xs font-semibold uppercase tracking-wider text-accent">03 — Education</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-zinc-900 mt-1">เส้นทางประวัติการศึกษา</h2>
+            </div>
+
+            <div class="relative pl-6 sm:pl-8 border-l-2 border-zinc-200 space-y-8">
+                
+                <!-- Timeline Item 1 (Current) -->
+                <div class="relative">
+                    <span class="absolute -left-[31px] sm:-left-[39px] top-1.5 w-3.5 h-3.5 rounded-full bg-accent ring-4 ring-accent-light"></span>
+                    <div class="bg-white rounded-2xl border border-accent-border p-5 sm:p-6 shadow-card">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                            <span class="px-2.5 py-0.5 rounded-full bg-accent-light text-accent-dark text-xs font-semibold">พ.ศ. 2569 — ปัจจุบัน</span>
+                            <span class="text-xs text-zinc-400">จังหวัดขอนแก่น</span>
+                        </div>
+                        <h3 class="text-base sm:text-lg font-bold text-zinc-900">วิทยาลัยการสาธารณสุขสิรินธร จังหวัดขอนแก่น</h3>
+                        <p class="text-sm text-zinc-600 mt-1">หลักสูตรเวชกิจฉุกเฉิน (Emergency Medical Technician)</p>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 2 -->
+                <div class="relative">
+                    <span class="absolute -left-[31px] sm:-left-[39px] top-1.5 w-3.5 h-3.5 rounded-full bg-zinc-400 ring-4 ring-white"></span>
+                    <div class="bg-white rounded-2xl border border-zinc-200/80 p-5 sm:p-6 shadow-card">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                            <span class="px-2.5 py-0.5 rounded-full bg-zinc-100 text-zinc-700 text-xs font-medium">พ.ศ. 2568</span>
+                            <span class="text-xs text-zinc-400">จังหวัดอุดรธานี</span>
+                        </div>
+                        <h3 class="text-base sm:text-lg font-bold text-zinc-900">มหาวิทยาลัยราชภัฏอุดรธานี</h3>
+                        <p class="text-sm text-zinc-600 mt-1">คณะวิทยาศาสตร์ สาขาวิชาวิทยาศาสตร์สิ่งแวดล้อม</p>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 3 -->
+                <div class="relative">
+                    <span class="absolute -left-[31px] sm:-left-[39px] top-1.5 w-3.5 h-3.5 rounded-full bg-zinc-400 ring-4 ring-white"></span>
+                    <div class="bg-white rounded-2xl border border-zinc-200/80 p-5 sm:p-6 shadow-card">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                            <span class="px-2.5 py-0.5 rounded-full bg-zinc-100 text-zinc-700 text-xs font-medium">พ.ศ. 2562 – 2568</span>
+                            <span class="text-xs text-zinc-400">อ.บ้านม่วง จ.สกลนคร</span>
+                        </div>
+                        <h3 class="text-base sm:text-lg font-bold text-zinc-900">โรงเรียนบ้านม่วงพิทยาคม</h3>
+                        <p class="text-sm text-zinc-600 mt-1">ระดับชั้นมัธยมศึกษาปีที่ 1 – 6 (แผนการเรียนวิทยาศาสตร์–คณิตศาสตร์)</p>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 4 & 5 Combined Cleanly -->
+                <div class="relative">
+                    <span class="absolute -left-[31px] sm:-left-[39px] top-1.5 w-3.5 h-3.5 rounded-full bg-zinc-300 ring-4 ring-white"></span>
+                    <div class="bg-white rounded-2xl border border-zinc-200/80 p-5 sm:p-6 shadow-card grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <span class="text-xs font-medium text-zinc-400">ประถมศึกษาปีที่ 1 – 6</span>
+                            <h4 class="text-sm sm:text-base font-semibold text-zinc-900 mt-0.5">โรงเรียนอนุบาลบ้านม่วง</h4>
+                            <p class="text-xs text-zinc-500 mt-0.5">อ.บ้านม่วง จ.สกลนคร</p>
+                        </div>
+                        <div class="sm:border-l sm:border-zinc-100 sm:pl-4">
+                            <span class="text-xs font-medium text-zinc-400">อนุบาลศึกษาปีที่ 1 – 3</span>
+                            <h4 class="text-sm sm:text-base font-semibold text-zinc-900 mt-0.5">โรงเรียนอนุบาลเพ็ญจันทร์</h4>
+                            <p class="text-xs text-zinc-500 mt-0.5">อ.วานรนิวาส จ.สกลนคร</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==========================================
+             ACTIVITIES & EXPERIENCE
+        =========================================== -->
+        <section id="activities" class="max-w-5xl mx-auto px-5 sm:px-8 py-14 border-t border-zinc-200/70">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-accent">04 — Activities</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-zinc-900 mt-1">ประสบการณ์และกิจกรรมที่เข้าร่วม</h2>
+                </div>
+
+                <!-- Category Filter Pills -->
+                <div id="activity-filters" class="flex flex-wrap gap-2">
+                    <button data-filter="all" class="filter-btn active px-3.5 py-1.5 rounded-full text-xs font-medium bg-zinc-900 text-white transition-colors">
+                        ทั้งหมด
+                    </button>
+                    <button data-filter="health" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-white border border-zinc-200 text-zinc-600 hover:bg-zinc-100 transition-colors">
+                        การแพทย์ & สาธารณสุข
+                    </button>
+                    <button data-filter="science" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-white border border-zinc-200 text-zinc-600 hover:bg-zinc-100 transition-colors">
+                        วิทยาศาสตร์ & วิชาการ
+                    </button>
+                    <button data-filter="volunteer" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-white border border-zinc-200 text-zinc-600 hover:bg-zinc-100 transition-colors">
+                        จิตอาสา & กิจกรรม
+                    </button>
+                </div>
+            </div>
+
+            <!-- Activities Grid -->
+            <div id="activities-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                
+                <!-- Activity 1 -->
+                <article data-category="health" class="activity-card bg-white rounded-3xl border border-zinc-200/80 p-6 shadow-card flex flex-col justify-between space-y-4">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="px-2.5 py-1 rounded-lg bg-accent-light text-accent-dark text-xs font-semibold">การแพทย์</span>
+                            <span class="text-xs text-zinc-400">พ.ศ. 2567</span>
+                        </div>
+                        <h3 class="text-base font-bold text-zinc-900 leading-snug">
+                            ฝึกประสบการณ์วิชาชีพ ณ โรงพยาบาลพระอาจารย์มั่น ภูริทัตโต
+                        </h3>
+                        <p class="text-sm text-zinc-600 leading-relaxed">
+                            เรียนรู้การปฏิบัติงานจริงของบุคลากรทางการแพทย์ การดูแลผู้ป่วย และการให้บริการสาธารณสุข ระหว่างวันที่ 22 – 26 เมษายน 2567
+                        </p>
+                    </div>
+                    <div class="pt-2 border-t border-zinc-100 text-xs text-zinc-500">
+                        โรงพยาบาลพระอาจารย์มั่น ภูริทัตโต
+                    </div>
+                </article>
+
+                <!-- Activity 2 -->
+                <article data-category="health" class="activity-card bg-white rounded-3xl border border-zinc-200/80 p-6 shadow-card flex flex-col justify-between space-y-4">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="px-2.5 py-1 rounded-lg bg-accent-light text-accent-dark text-xs font-semibold">เวชกิจฉุกเฉิน</span>
+                            <span class="text-xs text-zinc-400">พ.ศ. 2569</span>
+                        </div>
+                        <h3 class="text-base font-bold text-zinc-900 leading-snug">
+                            ปฏิบัติการช่วยชีวิตฉุกเฉิน (AEMT & AED)
+                        </h3>
+                        <p class="text-sm text-zinc-600 leading-relaxed">
+                            ฝึกทักษะการประเมินผู้ป่วยภาวะวิกฤต การช่วยฟื้นคืนชีพขั้นพื้นฐานและการใช้เครื่องกระตุกหัวใจไฟฟ้าอัตโนมัติ (AED)
+                        </p>
+                    </div>
+                    <div class="pt-2 border-t border-zinc-100 text-xs text-zinc-500">
+                        วิทยาลัยการสาธารณสุขสิรินธร จ.ขอนแก่น
+                    </div>
+                </article>
+
+                <!-- Activity 3 -->
+                <article data-category="science" class="activity-card bg-white rounded-3xl border border-zinc-200/80 p-6 shadow-card flex flex-col justify-between space-y-4">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="px-2.5 py-1 rounded-lg bg-zinc-100 text-zinc-700 text-xs font-semibold">วิทยาศาสตร์</span>
+                            <span class="text-xs text-zinc-400">พ.ศ. 2567</span>
+                        </div>
+                        <h3 class="text-base font-bold text-zinc-900 leading-snug">
+                            ค่ายปฏิบัติการทางวิทยาศาสตร์ คณะวิทยาศาสตร์ มรภ.อุดรธานี
+                        </h3>
+                        <p class="text-sm text-zinc-600 leading-relaxed">
+                            เข้าร่วมฝึกทักษะปฏิบัติการทางเคมี ชีววิทยา และดาราศาสตร์ เสริมสร้างกระบวนการคิดวิเคราะห์และการทดลองทางวิทยาศาสตร์
+                        </p>
+                    </div>
+                    <div class="pt-2 border-t border-zinc-100 text-xs text-zinc-500">
+                        มหาวิทยาลัยราชภัฏอุดรธานี
+                    </div>
+                </article>
+
+                <!-- Activity 4 -->
+                <article data-category="volunteer" class="activity-card bg-white rounded-3xl border border-zinc-200/80 p-6 shadow-card flex flex-col justify-between space-y-4">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 text-xs font-semibold">จิตอาสา</span>
+                            <span class="text-xs text-zinc-400">พ.ศ. 2566</span>
+                        </div>
+                        <h3 class="text-base font-bold text-zinc-900 leading-snug">
+                            ค่ายสอนหนังสือ STEM & ค่ายอาสาจุฬาลงกรณ์มหาวิทยาลัย
+                        </h3>
+                        <p class="text-sm text-zinc-600 leading-relaxed">
+                            เข้าร่วมกิจกรรมค่ายส่งเสริมการเรียนรู้ด้านสะเต็มศึกษา (STEM) และกิจกรรมค่ายแนะแนวสอนหนังสือร่วมกับนิสิตจุฬาลงกรณ์มหาวิทยาลัย
+                        </p>
+                    </div>
+                    <div class="pt-2 border-t border-zinc-100 text-xs text-zinc-500">
+                        โรงเรียนบ้านม่วงพิทยาคม
+                    </div>
+                </article>
+
+                <!-- Activity 5 -->
+                <article data-category="science" class="activity-card bg-white rounded-3xl border border-zinc-200/80 p-6 shadow-card flex flex-col justify-between space-y-4">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="px-2.5 py-1 rounded-lg bg-zinc-100 text-zinc-700 text-xs font-semibold">โครงงาน & แข่งขัน</span>
+                            <span class="text-xs text-zinc-400">พ.ศ. 2567</span>
+                        </div>
+                        <h3 class="text-base font-bold text-zinc-900 leading-snug">
+                            โครงงานแยมจากผลหม่อน & ตอบปัญหาทางชีววิทยา
+                        </h3>
+                        <p class="text-sm text-zinc-600 leading-relaxed">
+                            จัดทำโครงงานแปรรูปผลิตภัณฑ์แยมจากผลหม่อน จัดซุ้มนิทรรศการวันวิทยาศาสตร์ และเข้าร่วมการแข่งขันตอบปัญหาทางชีววิทยา (เรื่องเซลล์)
+                        </p>
+                    </div>
+                    <div class="pt-2 border-t border-zinc-100 text-xs text-zinc-500">
+                        สัปดาห์วันวิทยาศาสตร์แห่งชาติ
+                    </div>
+                </article>
+
+                <!-- Activity 6 -->
+                <article data-category="volunteer" class="activity-card bg-white rounded-3xl border border-zinc-200/80 p-6 shadow-card flex flex-col justify-between space-y-4">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 text-xs font-semibold">จิตอาสาพัฒนา</span>
+                            <span class="text-xs text-zinc-400">พ.ศ. 2566–2568</span>
+                        </div>
+                        <h3 class="text-base font-bold text-zinc-900 leading-snug">
+                            กิจกรรมจิตอาสาเก็บขยะ กิจกรรม 5ส และกิจกรรมเพื่อสังคม
+                        </h3>
+                        <p class="text-sm text-zinc-600 leading-relaxed">
+                            บำเพ็ญประโยชน์จิตอาสาดูแลสิ่งแวดล้อม กิจกรรม 5ส ของโรงเรียน กิจกรรมวันไหว้ครู กีฬาสี และกิจกรรมด้านสิ่งแวดล้อม ณ มรภ.อุดรธานี
+                        </p>
+                    </div>
+                    <div class="pt-2 border-t border-zinc-100 text-xs text-zinc-500">
+                        กิจกรรมพัฒนาผู้เรียนและจิตสาธารณะ
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- ==========================================
+             CERTIFICATES (เกียรติบัตร)
+        =========================================== -->
+        <section id="certificates" class="max-w-5xl mx-auto px-5 sm:px-8 py-14 border-t border-zinc-200/70">
+            <div class="mb-8">
+                <span class="text-xs font-semibold uppercase tracking-wider text-accent">05 — Certificates</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-zinc-900 mt-1">เกียรติบัตรและการอบรม</h2>
+                <p class="text-sm text-zinc-500 mt-1">คลิกที่เกียรติบัตรแต่ละใบเพื่อดูรายละเอียดเพิ่มเติม</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                
+                <!-- Cert 1 -->
+                <button onclick="openCertModal(0)" type="button" class="text-left group bg-white hover:border-accent/50 rounded-2xl border border-zinc-200/80 p-5 shadow-card transition-all flex items-start justify-between gap-4">
+                    <div class="space-y-1.5">
+                        <span class="inline-block text-xs font-semibold text-accent">26 เมษายน 2567</span>
+                        <h3 class="text-base font-bold text-zinc-900 group-hover:text-accent transition-colors">
+                            ผ่านการฝึกประสบการณ์วิชาชีพ ณ โรงพยาบาลพระอาจารย์มั่น ภูริทัตโต
+                        </h3>
+                        <p class="text-xs text-zinc-500">มอบโดย นพ.พันธวี คำสาว ผู้อำนวยการโรงพยาบาลพระอาจารย์มั่น ภูริทัตโต</p>
+                    </div>
+                    <span class="w-8 h-8 rounded-xl bg-zinc-50 group-hover:bg-accent-light group-hover:text-accent text-zinc-400 flex items-center justify-center shrink-0 transition-colors">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
+                        </svg>
+                    </span>
+                </button>
+
+                <!-- Cert 2 -->
+                <button onclick="openCertModal(1)" type="button" class="text-left group bg-white hover:border-accent/50 rounded-2xl border border-zinc-200/80 p-5 shadow-card transition-all flex items-start justify-between gap-4">
+                    <div class="space-y-1.5">
+                        <span class="inline-block text-xs font-semibold text-accent">Thai MOOC • 7 ชั่วโมง</span>
+                        <h3 class="text-base font-bold text-zinc-900 group-hover:text-accent transition-colors">
+                            รายวิชา “กู้ชีพกู้ใจ...ใครๆ ก็ทำได้”
+                        </h3>
+                        <p class="text-xs text-zinc-500">พัฒนารายวิชาโดย มหาวิทยาลัยมหิดล (Mahidol University)</p>
+                    </div>
+                    <span class="w-8 h-8 rounded-xl bg-zinc-50 group-hover:bg-accent-light group-hover:text-accent text-zinc-400 flex items-center justify-center shrink-0 transition-colors">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
+                        </svg>
+                    </span>
+                </button>
+
+                <!-- Cert 3 -->
+                <button onclick="openCertModal(2)" type="button" class="text-left group bg-white hover:border-accent/50 rounded-2xl border border-zinc-200/80 p-5 shadow-card transition-all flex items-start justify-between gap-4">
+                    <div class="space-y-1.5">
+                        <span class="inline-block text-xs font-semibold text-accent">20 กุมภาพันธ์ 2567</span>
+                        <h3 class="text-base font-bold text-zinc-900 group-hover:text-accent transition-colors">
+                            โครงการส่งเสริมทักษะปฏิบัติการทางวิทยาศาสตร์ (เคมี ชีววิทยา ดาราศาสตร์)
+                        </h3>
+                        <p class="text-xs text-zinc-500">คณะวิทยาศาสตร์ มหาวิทยาลัยราชภัฏอุดรธานี</p>
+                    </div>
+                    <span class="w-8 h-8 rounded-xl bg-zinc-50 group-hover:bg-accent-light group-hover:text-accent text-zinc-400 flex items-center justify-center shrink-0 transition-colors">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
+                        </svg>
+                    </span>
+                </button>
+
+                <!-- Cert 4 -->
+                <button onclick="openCertModal(3)" type="button" class="text-left group bg-white hover:border-accent/50 rounded-2xl border border-zinc-200/80 p-5 shadow-card transition-all flex items-start justify-between gap-4">
+                    <div class="space-y-1.5">
+                        <span class="inline-block text-xs font-semibold text-accent">Thai MOOC • 5 ชั่วโมง</span>
+                        <h3 class="text-base font-bold text-zinc-900 group-hover:text-accent transition-colors">
+                            รายวิชา “อนามัยสิ่งแวดล้อมพื้นฐาน”
+                        </h3>
+                        <p class="text-xs text-zinc-500">พัฒนารายวิชาโดย มหาวิทยาลัยวลัยลักษณ์ (Walailak University)</p>
+                    </div>
+                    <span class="w-8 h-8 rounded-xl bg-zinc-50 group-hover:bg-accent-light group-hover:text-accent text-zinc-400 flex items-center justify-center shrink-0 transition-colors">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
+                        </svg>
+                    </span>
+                </button>
+
+                <!-- Cert 5 -->
+                <button onclick="openCertModal(4)" type="button" class="text-left group bg-white hover:border-accent/50 rounded-2xl border border-zinc-200/80 p-5 shadow-card transition-all flex items-start justify-between gap-4 md:col-span-2">
+                    <div class="space-y-1.5">
+                        <span class="inline-block text-xs font-semibold text-accent">Thai MOOC • 6 ชั่วโมง</span>
+                        <h3 class="text-base font-bold text-zinc-900 group-hover:text-accent transition-colors">
+                            รายวิชา “การจัดการเลี้ยงดูสัตว์เลี้ยงสวยงาม”
+                        </h3>
+                        <p class="text-xs text-zinc-500">พัฒนารายวิชาโดย สถาบันเทคโนโลยีพระจอมเกล้าเจ้าคุณทหารลาดกระบัง (KMITL)</p>
+                    </div>
+                    <span class="w-8 h-8 rounded-xl bg-zinc-50 group-hover:bg-accent-light group-hover:text-accent text-zinc-400 flex items-center justify-center shrink-0 transition-colors">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
+                        </svg>
+                    </span>
+                </button>
+
+            </div>
+        </section>
+
+        <!-- ==========================================
+             CONTACT SECTION
+        =========================================== -->
+        <section id="contact" class="max-w-5xl mx-auto px-5 sm:px-8 pt-14 border-t border-zinc-200/70">
+            <div class="bg-zinc-900 text-white rounded-3xl p-8 sm:p-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+                <div class="space-y-3 max-w-md">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-teal-400">06 — Contact</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold">ช่องทางการติดต่อ</h2>
+                    <p class="text-sm text-zinc-400 leading-relaxed">
+                        สามารถติดต่อสอบถามข้อมูลเพิ่มเติม หรือพูดคุยแลกเปลี่ยนประสบการณ์ด้านการเรียนสายวิทยาศาสตร์สุขภาพและเวชกิจฉุกเฉินได้ผ่านช่องทางด้านล่าง
+                    </p>
+                </div>
+
+                <div class="w-full md:w-auto flex flex-col sm:flex-row md:flex-col gap-3">
+                    <!-- Phone / Line Copy Button -->
+                    <button onclick="copyContact('091-063-6709', 'เบอร์โทรศัพท์ / LINE ID')" type="button" class="px-5 py-3.5 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/10 flex items-center justify-between gap-6 text-sm transition-colors">
+                        <span class="flex items-center gap-3">
+                            <span class="w-2 h-2 rounded-full bg-teal-400"></span>
+                            <span class="text-zinc-300">Tel / LINE:</span>
+                            <strong class="font-semibold text-white">091-063-6709</strong>
+                        </span>
+                        <span class="text-xs text-teal-300 font-medium">คัดลอก</span>
+                    </button>
+
+                    <!-- Instagram Copy Button -->
+                    <button onclick="copyContact('aumaim_212', 'Instagram ID')" type="button" class="px-5 py-3.5 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/10 flex items-center justify-between gap-6 text-sm transition-colors">
+                        <span class="flex items-center gap-3">
+                            <span class="w-2 h-2 rounded-full bg-teal-400"></span>
+                            <span class="text-zinc-300">Instagram:</span>
+                            <strong class="font-semibold text-white">@aumaim_212</strong>
+                        </span>
+                        <span class="text-xs text-teal-300 font-medium">คัดลอก</span>
+                    </button>
+
+                    <!-- Facebook Copy Button -->
+                    <button onclick="copyContact('Hataichanok Bongboot', 'ชื่อ Facebook')" type="button" class="px-5 py-3.5 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/10 flex items-center justify-between gap-6 text-sm transition-colors">
+                        <span class="flex items-center gap-3">
+                            <span class="w-2 h-2 rounded-full bg-teal-400"></span>
+                            <span class="text-zinc-300">Facebook:</span>
+                            <strong class="font-semibold text-white">Hataichanok Bongboot</strong>
+                        </span>
+                        <span class="text-xs text-teal-300 font-medium">คัดลอก</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==========================================
+         FOOTER
+    =========================================== -->
+    <footer class="border-t border-zinc-200/80 py-8 text-center text-xs text-zinc-500">
+        <div class="max-w-5xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <p>© 2026 นางสาวหทัยชนก บงค์บุตร (Hataichanok Bongboot)</p>
+            <p class="text-zinc-400">“ทุกแผลเป็นคือลายเซ็นของประสบการณ์”</p>
+        </div>
+    </footer>
+
+    <!-- ==========================================
+         CERTIFICATE DETAIL MODAL
+    =========================================== -->
+    <div id="cert-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-zinc-950/50 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-xl border border-zinc-200 space-y-5 relative animate-fadeIn">
+            <div class="flex items-start justify-between gap-4">
+                <span id="modal-badge" class="px-3 py-1 rounded-full bg-accent-light text-accent-dark text-xs font-semibold"></span>
+                <button onclick="closeCertModal()" type="button" aria-label="ปิดหน้าต่าง" class="p-1.5 rounded-xl text-zinc-400 hover:text-zinc-700 hover:bg-zinc-100 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <div class="space-y-2">
+                <h3 id="modal-title" class="text-xl font-bold text-zinc-900 leading-snug"></h3>
+                <p id="modal-issuer" class="text-sm font-medium text-accent-dark"></p>
+            </div>
+
+            <p id="modal-desc" class="text-sm text-zinc-600 leading-relaxed border-t border-zinc-100 pt-4"></p>
+
+            <div class="pt-2 flex justify-end">
+                <button onclick="closeCertModal()" type="button" class="px-5 py-2.5 rounded-xl bg-zinc-900 text-white text-xs font-medium hover:bg-zinc-800 transition-colors">
+                    ปิดหน้าต่าง
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         TOAST NOTIFICATION (FOR CLIPBOARD COPY)
+    =========================================== -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-zinc-900 text-white px-4 py-3 rounded-2xl shadow-lg flex items-center gap-2.5 text-xs font-medium">
+            <svg class="w-4 h-4 text-teal-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+            <span id="toast-message">คัดลอกข้อมูลเรียบร้อยแล้ว</span>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         INTERACTIVE JAVASCRIPT
+    =========================================== -->
+    <script>
+        // 1. Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // 2. Activity Category Filtering
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const activityCards = document.querySelectorAll('.activity-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Update button styles
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-zinc-900', 'text-white');
+                    b.classList.add('bg-white', 'border', 'border-zinc-200', 'text-zinc-600');
+                });
+                btn.classList.remove('bg-white', 'border', 'border-zinc-200', 'text-zinc-600');
+                btn.classList.add('bg-zinc-900', 'text-white');
+
+                // Filter cards
+                const filter = btn.getAttribute('data-filter');
+                activityCards.forEach(card => {
+                    if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                        card.classList.remove('hidden');
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                });
+            });
+        });
+
+        // 3. Certificate Modal Data & Logic
+        const certificatesData = [
+            {
+                badge: 'ฝึกประสบการณ์โรงพยาบาล • 26 เม.ย. 2567',
+                title: 'ผ่านการฝึกประสบการณ์วิชาชีพ ณ โรงพยาบาลพระอาจารย์มั่น ภูริทัตโต',
+                issuer: 'ออกให้โดย: นายแพทย์พันธวี คำสาว (ผู้อำนวยการโรงพยาบาลพระอาจารย์มั่น ภูริทัตโต)',
+                desc: 'ได้ผ่านการฝึกประสบการณ์ในสถานพยาบาลจริง ระหว่างวันที่ 22 – 26 เมษายน 2567 ได้เรียนรู้ระบบการทำงานของบุคลากรทางการแพทย์ การคัดกรองและดูแลผู้ป่วยเบื้องต้น รวมถึงจรรยาบรรณและหัวใจของการให้บริการสาธารณสุข'
+            },
+            {
+                badge: 'Thai MOOC • 7 ชั่วโมงการเรียนรู้',
+                title: 'ผ่านการเรียนออนไลน์รายวิชา “กู้ชีพกู้ใจ...ใครๆ ก็ทำได้”',
+                issuer: 'พัฒนารายวิชาโดย: มหาวิทยาลัยมหิดล (Mahidol University)',
+                desc: 'ผ่านเกณฑ์การวัดผลในหลักสูตรการช่วยชีวิตขั้นพื้นฐาน เรียนรู้ขั้นตอนการประเมินผู้หมดสติ การกดหน้าอกช่วยฟื้นคืนชีพ (CPR) อย่างถูกวิธี และหลักการช่วยเหลือผู้ป่วยฉุกเฉินก่อนถึงมือแพทย์'
+            },
+            {
+                badge: 'ค่ายปฏิบัติการวิทยาศาสตร์ • 20 ก.พ. 2567',
+                title: 'โครงการส่งเสริมทักษะปฏิบัติการทางวิทยาศาสตร์ (เคมี ชีววิทยา และดาราศาสตร์)',
+                issuer: 'ออกให้โดย: คณะวิทยาศาสตร์ มหาวิทยาลัยราชภัฏอุดรธานี (ดร.อภิรักษ์ ลอยแก้ว)',
+                desc: 'ผ่านการฝึกอบรมเชิงปฏิบัติการในห้องปฏิบัติการทางวิทยาศาสตร์ของมหาวิทยาลัย ได้ฝึกใช้อุปกรณ์ทางเคมีและชีววิทยา เสริมสร้างทักษะกระบวนการทางวิทยาศาสตร์และการทำงานร่วมกันเป็นทีม'
+            },
+            {
+                badge: 'Thai MOOC • 5 ชั่วโมงการเรียนรู้',
+                title: 'ผ่านการเรียนออนไลน์รายวิชา “อนามัยสิ่งแวดล้อมพื้นฐาน”',
+                issuer: 'พัฒนารายวิชาโดย: มหาวิทยาลัยวลัยลักษณ์ (Walailak University)',
+                desc: 'ผ่านเกณฑ์การวัดผลความรู้ความเข้าใจเกี่ยวกับความสัมพันธ์ระหว่างสิ่งแวดล้อมและสุขภาพของมนุษย์ การสุขาภิบาล การป้องกันโรค และปัจจัยเสี่ยงด้านอนามัยสิ่งแวดล้อมในชุมชน'
+            },
+            {
+                badge: 'Thai MOOC • 6 ชั่วโมงการเรียนรู้',
+                title: 'ผ่านการเรียนออนไลน์รายวิชา “การจัดการเลี้ยงดูสัตว์เลี้ยงสวยงาม”',
+                issuer: 'พัฒนารายวิชาโดย: สถาบันเทคโนโลยีพระจอมเกล้าเจ้าคุณทหารลาดกระบัง (KMITL)',
+                desc: 'ผ่านเกณฑ์การวัดผลด้านการดูแลเอาใจใส่สิ่งมีชีวิต โภชนาการพื้นฐาน การสังเกตอาการผิดปกติ และการจัดการสภาพแวดล้อมที่เหมาะสมต่อสุขภาพ'
+            }
+        ];
+
+        const certModal = document.getElementById('cert-modal');
+        const modalBadge = document.getElementById('modal-badge');
+        const modalTitle = document.getElementById('modal-title');
+        const modalIssuer = document.getElementById('modal-issuer');
+        const modalDesc = document.getElementById('modal-desc');
+
+        function openCertModal(index) {
+            const cert = certificatesData[index];
+            if (!cert) return;
+            modalBadge.textContent = cert.badge;
+            modalTitle.textContent = cert.title;
+            modalIssuer.textContent = cert.issuer;
+            modalDesc.textContent = cert.desc;
+            certModal.classList.remove('hidden');
+            certModal.classList.add('flex');
+        }
+
+        function closeCertModal() {
+            certModal.classList.add('hidden');
+            certModal.classList.remove('flex');
+        }
+
+        // Close modal when clicking backdrop or pressing Escape
+        certModal.addEventListener('click', (e) => {
+            if (e.target === certModal) closeCertModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !certModal.classList.contains('hidden')) {
+                closeCertModal();
+            }
+        });
+
+        // 4. Copy to Clipboard with Toast Feedback
+        let toastTimeout;
+        function copyContact(text, label) {
+            const tempInput = document.createElement('textarea');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast(`คัดลอก${label} (${text}) เรียบร้อยแล้ว`);
+            } catch (err) {
+                showToast(`ข้อมูลติดต่อ: ${text}`);
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = message;
+            
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+                toast.classList.remove('translate-y-0', 'opacity-100');
+            }, 2800);
+        }
+    </script>
+</body>
+</html>
